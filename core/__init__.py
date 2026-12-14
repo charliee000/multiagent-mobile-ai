@@ -1,0 +1,1 @@
+# Paquete core: modelos, configuracion y bus de mensajes

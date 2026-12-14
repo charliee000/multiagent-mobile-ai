@@ -1,0 +1,9 @@
+# Modo de operacion: "demo" o "api"
+# Si no se configura API_KEY, el sistema usa automaticamente el modo "demo"
+AI_MODE=demo
+
+# Opcional: Clave de API de Google Gemini (obtener en Google AI Studio)
+GEMINI_API_KEY=
+
+# Opcional: Token de Telegram Bot API (obtener con @BotFather en Telegram)
+TELEGRAM_BOT_TOKEN=

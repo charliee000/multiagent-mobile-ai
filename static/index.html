@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MultiAgent Mobile AI</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- PANEL PRINCIPAL -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-logo">AI</div>
+        <div>
+          <h1 id="system-title">MultiAgent Mobile AI</h1>
+          <span id="ai-mode-badge" class="mode-badge">Cargando modo...</span>
+        </div>
+      </div>
+
+      <div class="status-indicators">
+        <div class="indicator-pill" id="server-indicator">
+          <span class="dot offline" id="server-dot"></span>
+          <span>Servidor: <strong id="server-status-text">Desconectado</strong></span>
+        </div>
+
+        <div class="indicator-pill" id="mobile-indicator">
+          <span class="dot offline" id="mobile-dot"></span>
+          <span>Móviles activos: <strong id="mobile-count">0</strong></span>
+        </div>
+
+        <div class="indicator-pill">
+          <span>Agentes: <strong id="agents-summary">0/4 listos</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-url-banner" id="mobile-url-banner">
+      <span>Enlace para conectar celular en la misma red Wi-Fi:</span>
+      <code id="local-network-url">Detectando IP...</code>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="dashboard-grid">
+      <!-- PANEL DE AGENTES -->
+      <section class="panel agents-panel">
+        <div class="panel-header">
+          <h2>Equipo Multiagente (4)</h2>
+          <span class="subtitle">Arquitectura asíncrona desacoplada</span>
+        </div>
+        <div id="agents-list" class="agents-list"></div>
+      </section>
+
+      <!-- CHAT DE COMUNICACIÓN -->
+      <section class="panel chat-panel">
+        <div class="panel-header">
+          <h2>Canal de Comunicación</h2>
+          <span id="current-device-tag" class="device-tag">Dispositivo: Detectando</span>
+        </div>
+
+        <div id="chat-messages" class="chat-messages">
+          <div class="empty-state">
+            Escribe una solicitud abajo para observar cómo colaboran los 4 agentes en tiempo real.
+          </div>
+        </div>
+
+        <form id="chat-form" class="chat-input-area">
+          <input
+            type="text"
+            id="message-input"
+            placeholder="Escribe una consulta o instrucción para los agentes..."
+            maxlength="1500"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" id="send-button">Enviar</button>
+        </form>
+      </section>
+
+      <!-- PANEL DE ACTIVIDAD -->
+      <section class="panel activity-panel">
+        <div class="panel-header">
+          <h2>Registro de Actividad en Vivo</h2>
+          <span class="subtitle">Trazabilidad de coordinación</span>
+        </div>
+        <div class="table-wrapper">
+          <table class="activity-table">
+            <thead>
+              <tr>
+                <th>Hora</th>
+                <th>Agente</th>
+                <th>Origen</th>
+                <th>Acción</th>
+                <th>Resultado</th>
+              </tr>
+            </thead>
+            <tbody id="activity-log-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
